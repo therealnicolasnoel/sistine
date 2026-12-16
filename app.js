@@ -12,13 +12,16 @@ const HOLD_MOVE = 1.2;                      // held things move this much relati
 const DEPTH_GAIN = 2.0, HOLD_DEPTH = 0.8;   // push / pull sensitivity
 const DEPTH_DEADZONE = 0.04, ROT_DEADZONE = 6 * Math.PI / 180, STRETCH_DEADZONE = 10;
 const PINCH_ON = 0.25, PINCH_OFF = 0.40;    // thumb-index gap / hand size to start / end a menu pinch
-const MENU_RADIUS = 150, MENU_DEAD = 45;
+const MENU_RADIUS = 165, MENU_DEAD = 45;
 const HEAD_GAIN = 1400;                     // px of virtual eye movement per camera-width of head movement
 const GRAB_MARGIN = 22;                     // px around a part that still count as touching it
 const SNAP_PX = 40;                         // let go within this many px of its slot and a part snaps home
 const PART_EASE = 0.07, EXPLODE_EASE = 0.3, POSE_EASE = 0.09, EYE_EASE = 0.03;
 const PALM = [0, 5, 9, 13, 17], TIPS = [8, 12, 16, 20], KNUCKLES = [5, 9, 13, 17];
-const MENU = ["Undo", "Home", "Align", "Display", "Explode", "Measure", "Grab mode", "Appearance"]; // clockwise from top
+const MENU = ["Undo", "Home", "Zoom in", "Align", "Display", "Explode", "Measure", "Grab mode", "Zoom out", "Appearance"]; // clockwise from top
+const STEP = 360 / MENU.length;            // degrees between menu options
+const GRAB_MODES = ["sections", "parts", "whole rocket"];
+const MIN_SCALE = 0.15, MAX_SCALE = 12, ZOOM_STEP = 1.6;
 const STYLES = ["Shaded", "Shaded + edges", "Wireframe"];
 const APPEARANCES = { Original: null, Clay: 0xe6aa78, Steel: 0x91a0af, "Red plastic": 0xd23232, Graphite: 0x3e4246 };
 const SCREEN_H = 1.2;                       // world height of the screen plane (metres); the rocket is 1.06 m long
@@ -130,7 +133,17 @@ async function loadRocket() {
   model.position.copy(centre).negate();  // after attaching, which keeps the parts where the file put them
 }
 
-const groupOf = (i) => sections ? parts.map((p, j) => j).filter((j) => parts[j].group === parts[i].group) : [i];
+const groupOf = (i) => grabMode === 2 ? parts.map((p, j) => j)
+  : grabMode === 0 ? parts.map((p, j) => j).filter((j) => parts[j].group === parts[i].group) : [i];
+const nameOf = (i) => grabMode === 2 ? "MVP-1 rocket" : grabMode === 0 ? parts[i].group : parts[i].label;
+
+// Zoom by k about a screen point, so whatever is under it stays put.
+function zoomAt(pt, k) {
+  k = Math.min(MAX_SCALE, Math.max(MIN_SCALE, goal.scale * k)) / goal.scale;
+  const p = new THREE.Vector3((pt.x / W - 0.5) * SCREEN_H * W / H, (0.5 - pt.y / H) * SCREEN_H, goal.pos.z);
+  goal.pos.sub(p).multiplyScalar(k).add(p);
+  goal.scale *= k;
+}
 const pickables = () => parts.flatMap((p) => p.meshes);
 const raycaster = new THREE.Raycaster();
 const RING = [[0, 0]].concat([...Array(8)].map((_, k) => [Math.cos(k * Math.PI / 4), Math.sin(k * Math.PI / 4)]));
@@ -246,7 +259,7 @@ const mouse = { pt: new THREE.Vector2(-100, -100), cursor: new THREE.Vector2(-10
 // ---------- state ----------
 const tracked = new Map();
 let holders = [], anchor = null, menu = null, toast = ["", 0], history = [];
-let style = 0, appearance = 0, showMeasure = false, exploded = false, sections = true, eyeOn = true;
+let style = 0, appearance = 0, showMeasure = false, exploded = false, grabMode = 0, eyeOn = true;
 let headZero = [0.5, 0.5], headFilter = new OneEuro();
 const now = () => performance.now() / 1000;
 const labels = () => MENU.map((m) => m === "Explode" ? (exploded ? "Assemble" : "Explode") : m);
@@ -256,7 +269,7 @@ function remember() {
   if (history.length > 30) history.shift();
 }
 
-function run(cmd) {  // marking-menu commands; returns the message to flash
+function run(cmd, at) {  // marking-menu commands; returns the message to flash
   if (cmd === "Undo") {
     const s = history.pop();
     if (!s) return "Nothing to undo";
@@ -273,7 +286,11 @@ function run(cmd) {  // marking-menu commands; returns the message to flash
     return exploded ? "Exploded view" : "Assembled";
   }
   if (cmd === "Measure") { showMeasure = !showMeasure; return "Measure " + (showMeasure ? "on" : "off"); }
-  if (cmd === "Grab mode") { sections = !sections; return sections ? "Grab: whole sections" : "Grab: single parts"; }
+  if (cmd === "Grab mode") { grabMode = (grabMode + 1) % 3; return "Grab: " + ["whole sections", "single parts", "the whole rocket"][grabMode]; }
+  if (cmd === "Zoom in" || cmd === "Zoom out") {
+    remember(); zoomAt(at || new THREE.Vector2(W / 2, H / 2), cmd === "Zoom in" ? ZOOM_STEP : 1 / ZOOM_STEP);
+    return cmd === "Zoom in" ? "Zoomed in" : "Zoomed out";
+  }
   if (cmd === "Appearance") { appearance = (appearance + 1) % Object.keys(APPEARANCES).length; applyLook(); return "Appearance: " + Object.keys(APPEARANCES)[appearance]; }
 }
 
@@ -318,12 +335,12 @@ function regrip(nowHolding, t) {  // hands joined or left: settle the last hold,
   if (anchor && anchor.group && nearHome(anchor.group)) {
     const moved = anchor.group.some((i) => parts[i].holder.position.length() > 1e-3);
     anchor.group.forEach((i) => parts[i].target.set(0, 0, 0)); ease = EXPLODE_EASE;
-    if (moved) toast = ["Seated " + (sections ? parts[anchor.group[0]].group : parts[anchor.group[0]].label), t + 1.4];
+    if (moved) toast = ["Seated " + nameOf(anchor.group[0]), t + 1.4];
   }
   if (nowHolding.length && !holders.length) remember();
   holders = nowHolding;
   let group = null, z = pose.pos.z;
-  if (holders.length === 1) { group = groupOf(holders[0].part); z = partWorldZ(holders[0].part); ease = PART_EASE; }
+  if (holders.length === 1 && grabMode !== 2) { group = groupOf(holders[0].part); z = partWorldZ(holders[0].part); ease = PART_EASE; }
   anchor = { pos: goal.pos.clone(), scale: goal.scale, quat: goal.quat.clone(), off: parts.map((p) => p.target.clone()), group, z,
     hands: holders.map((h) => ({ pt: (h.isMouse ? h.downPt : h.hpt).clone(), size: h.hsize, rot: h.hrot.clone() })) };
   setGhost(group);
@@ -334,7 +351,11 @@ function steer(t) {  // turn the current hold into targets for the parts or the 
   const nowHolding = all.length ? all.slice(0, 2) : mouse.holding ? [mouse] : [];
   if (nowHolding.map((h) => h === mouse ? "m" : h.key).join() !== holders.map((h) => h === mouse ? "m" : h.key).join()) regrip(nowHolding, t);
   if (holders.some((h) => !h.raw)) return;  // fingers starting to open: freeze, so letting go can't nudge anything
-  if (holders.length === 1) {
+  if (holders.length === 1 && !anchor.group) {  // whole-rocket mode: one hand carries and turns the rocket
+    const h = holders[0], a = anchor.hands[0];
+    goal.pos.copy(anchor.pos).add(moved(h, a.pt, a.size, anchor.z));
+    goal.quat.copy(fromRotvec(deadzone(rotvec(h.hrot.clone().multiply(a.rot.clone().invert())), ROT_DEADZONE)).multiply(anchor.quat));
+  } else if (holders.length === 1) {
     const h = holders[0], a = anchor.hands[0];
     const d = moved(h, a.pt, a.size, anchor.z).applyQuaternion(pose.quat.clone().invert()).divideScalar(pose.scale);
     for (const i of anchor.group) parts[i].target.copy(anchor.off[i]).add(d);
@@ -348,7 +369,7 @@ function steer(t) {  // turn the current hold into targets for the parts or the 
     const tilt = rotvec(ha.hrot.clone().multiply(a.rot.clone().invert())).add(rotvec(hb.hrot.clone().multiply(b.rot.clone().invert()))).multiplyScalar(0.5);
     const turn = fromRotvec(deadzone(roll.add(tilt), ROT_DEADZONE));
     goal.pos.copy(anchor.pos).add(mid);
-    goal.scale = Math.min(4, Math.max(0.15, anchor.scale * (v0.length() + spread * HOLD_MOVE) / Math.max(v0.length(), 1)));
+    goal.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, anchor.scale * (v0.length() + spread * HOLD_MOVE) / Math.max(v0.length(), 1)));
     goal.quat.copy(turn.multiply(anchor.quat));
   }
 }
@@ -367,8 +388,8 @@ function menuStep(t) {
     if (h !== mouse && ![...tracked.values()].includes(h)) menu = null;
     else if (h.pinched) {
       const v = h.pt.clone().sub(menu.origin);
-      menu.sel = v.length() < MENU_DEAD ? null : ((Math.round((Math.atan2(v.y, v.x) * 180 / Math.PI + 90) / 45) % 8) + 8) % 8;
-    } else { toast = [menu.sel === null ? "Cancelled" : run(labels()[menu.sel]), t + 1.4]; menu = null; }
+      menu.sel = v.length() < MENU_DEAD ? null : ((Math.round((Math.atan2(v.y, v.x) * 180 / Math.PI + 90) / STEP) % MENU.length) + MENU.length) % MENU.length;
+    } else { toast = [menu.sel === null ? "Cancelled" : run(labels()[menu.sel], menu.origin), t + 1.4]; menu = null; }
   }
   for (const h of hands) if (!h.pinched) h.menuUsed = false;
 }
@@ -455,7 +476,7 @@ overlay.addEventListener("pointerup", (e) => {
   }
 });
 overlay.addEventListener("pointerleave", () => { mouse.seen = false; });
-overlay.addEventListener("wheel", (e) => { e.preventDefault(); goal.scale = Math.min(4, Math.max(0.15, goal.scale * Math.exp(-e.deltaY * 0.0012))); }, { passive: false });
+overlay.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(mpt(e), Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 
 addEventListener("keydown", (e) => {
   if (e.key === "r") {
@@ -468,6 +489,9 @@ addEventListener("keydown", (e) => {
   }
   if (e.key === "e") { eyeOn = !eyeOn; eye.set(0, 0); }
   if (e.key === "h") $("help").classList.toggle("hidden");
+  if (e.key === "+" || e.key === "=") zoomAt(new THREE.Vector2(W / 2, H / 2), 1.25);
+  if (e.key === "-" || e.key === "_") zoomAt(new THREE.Vector2(W / 2, H / 2), 0.8);
+  if (e.key === "g") toast = [run("Grab mode"), now() + 1.4];
 });
 
 // ---------- drawing the 2D layer ----------
@@ -491,12 +515,12 @@ function drawMenu(t) {
   ctx.strokeStyle = "#5a5a5a"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(c.x, c.y, MENU_DEAD, 0, 7); ctx.stroke();
   ctx.font = "14px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   if (menu.sel !== null) {
-    const a = (-90 + 45 * menu.sel) * Math.PI / 180;
+    const a = (-90 + STEP * menu.sel) * Math.PI / 180;
     ctx.strokeStyle = "#ffaa00"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y);
     ctx.lineTo(c.x + Math.cos(a) * (r - 30), c.y + Math.sin(a) * (r - 30)); ctx.stroke();
   }
   labels().forEach((label, i) => {
-    const a = (-90 + 45 * i) * Math.PI / 180, x = c.x + Math.cos(a) * r, y = c.y + Math.sin(a) * r;
+    const a = (-90 + STEP * i) * Math.PI / 180, x = c.x + Math.cos(a) * r, y = c.y + Math.sin(a) * r;
     const w = ctx.measureText(label).width + 20, on = i === menu.sel;
     ctx.fillStyle = on ? "#ff9600" : "#373a3e"; ctx.fillRect(x - w / 2, y - 14, w, 28);
     ctx.strokeStyle = on ? "#fff" : "#64696e"; ctx.lineWidth = 1; ctx.strokeRect(x - w / 2, y - 14, w, 28);
@@ -568,18 +592,18 @@ function frame() {
     if (menu && h === menu.hand) { if (!h.isMouse) drawPointer(menu.centre.clone().add(h.pt).sub(menu.origin), 1.6, "hover"); continue; }
     const p = under.get(h);
     if (!h.isMouse) drawPointer(h.pt, 1.6, h.holding ? "grab" : p !== null ? "hover" : "idle");
-    if (p !== null && holders.length < 2) drawLabel(sections ? parts[p].group : parts[p].label, h.pt);
+    if (p !== null && holders.length < 2) drawLabel(nameOf(p), h.pt);
   }
   overlay.style.cursor = mouse.holding ? "grabbing" : under.get(mouse) != null ? "grab" : "default";
   ctx.font = "600 17px -apple-system, sans-serif"; ctx.fillStyle = "#f0f0f0";
   const hint = menu ? "move to an option, let go to choose" : holders.length === 2 ? "holding the rocket with both hands"
     : holders.length && nearHome(anchor.group) ? "let go here to snap it back" : holders.length ? "carrying"
-    : "claw a part to pull it out, use two hands for the whole rocket, pinch for the menu";
+    : grabMode === 2 ? "claw the rocket to move it, pinch for the menu" : "claw a part to pull it out, pinch for the menu";
   ctx.fillText(hint, 16, 32);
   fps = 0.95 * fps + 0.05 / Math.max(dt, 1e-3);
   ctx.font = "13px -apple-system, sans-serif"; ctx.fillStyle = "#c8c8c8"; ctx.textAlign = "right";
-  ctx.fillText(`render ${fps.toFixed(0)} fps · tracking ${handLandmarker ? trackFps.toFixed(0) : "–"} fps`, W - 16, 28);
-  ctx.fillText(`eyes: ${!eyeOn ? "off" : faceSeen ? "tracking" : "no face"} · grab: ${sections ? "sections" : "parts"}`, W - 16, 48);
+  ctx.fillText(`render ${fps.toFixed(0)} fps · tracking ${handLandmarker ? trackFps.toFixed(0) : "–"} fps`, W - 16, H - 36);
+  ctx.fillText(`eyes: ${!eyeOn ? "off" : faceSeen ? "tracking" : "no face"} · grab: ${GRAB_MODES[grabMode]} · zoom ${(pose.scale / HOME.scale).toFixed(1)}×`, W - 16, H - 16);
   ctx.textAlign = "left";
   if (t < toast[1]) {
     ctx.font = "600 20px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#fff";

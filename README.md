@@ -13,14 +13,17 @@ is drawn with Three.js. Everything runs locally in the browser; no video leaves 
   open your hand to let go: it stays put.
 - Bring a part back near its slot (a ghost shows where; it turns green when close) and let go: it snaps home.
 - Grab with both hands to hold the whole rocket: carry, turn, tilt, and spread your hands to zoom.
+- Or set Grab mode to *whole rocket* and carry and turn it with one hand; push your hand toward the
+  screen to send it away, pull back to bring it closer.
 - Pinch thumb and index for the marking menu: move toward an option, let go to choose.
-  Undo · Home · Align · Display · Explode/Assemble · Measure · Grab mode (sections / single parts) · Appearance
+  Undo · Home · Zoom in · Align · Display · Explode/Assemble · Measure · Grab mode (sections / single parts /
+  whole rocket) · Zoom out · Appearance. Zoom in and Zoom out zoom toward the spot where you pinched (up to 16×).
 - Move your head to look around the rocket.
 
 **Mouse** (works without a camera): drag a part to pull it out, drag empty space to turn,
-scroll to zoom, right-drag for the menu.
+scroll to zoom toward the cursor, right-drag for the menu.
 
-**Keys:** `r` reset · `c` recentre the view on your head · `e` eye tracking on/off · `h` hide help
+**Keys:** `+` / `-` zoom · `g` grab mode · `r` reset · `c` recentre the view on your head · `e` eye tracking on/off · `h` hide help
 
 ## Run locally
 
