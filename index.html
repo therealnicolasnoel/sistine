@@ -3,19 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sistine: take a rocket apart with your hands</title>
+<title>Sistine · MVP-1 assembly</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #181e28; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #eee; }
+  :root {
+    --bg: #111418; --panel: #1c2127; --panel2: #252a31; --line: #383e47; --line2: #2f343c;
+    --text: #f6f7f9; --muted: #abb3bf; --dim: #738091; --blue: #4c90f0; --blue2: #2d72d2;
+    --green: #72ca9b; --orange: #ec9a3c; --red: #e76a6e;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --top: 40px; --bottom: 26px; --left: 264px; --right: 320px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+               font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-  #overlay { pointer-events: none; }
-  #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(20, 24, 30, .9);
-            padding: 22px 28px; border-radius: 12px; max-width: 460px; line-height: 1.5; text-align: center; }
-  #status button { margin-top: 12px; font: inherit; padding: 8px 18px; border-radius: 8px; border: 0; background: #ff9a1f; color: #111; cursor: pointer; }
-  #help { position: fixed; left: 16px; bottom: 14px; font-size: 13px; line-height: 1.55; color: #cfd3da; background: rgba(20, 24, 30, .65);
-          padding: 10px 14px; border-radius: 10px; max-width: 520px; }
-  #help b { color: #fff; }
-  #help.hidden { display: none; }
+  #overlay { pointer-events: none; z-index: 5; }
   video { display: none; }
+  .label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .mono { font-family: var(--mono); }
+  button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 2px;
+           padding: 4px 10px; cursor: pointer; }
+  button:hover { background: #2f343c; }
+  button.primary { background: var(--blue2); border-color: var(--blue2); }
+  button.primary:hover { background: #215db0; }
+
+  /* top bar */
+  #top { position: fixed; top: 0; left: 0; right: 0; height: var(--top); background: var(--panel); border-bottom: 1px solid var(--line);
+         display: flex; align-items: center; gap: 14px; padding: 0 12px; z-index: 4; }
+  #logo { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .14em; font-size: 12px; }
+  #logo i { width: 14px; height: 14px; border: 2px solid var(--blue); transform: rotate(45deg); display: inline-block; }
+  .crumbs { color: var(--muted); font-size: 12px; }
+  .crumbs b { color: var(--text); font-weight: 500; }
+  .crumbs span { margin: 0 6px; color: var(--dim); }
+  #top .spacer { flex: 1; }
+  .chip { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); }
+  .chip b { color: var(--blue); font-weight: 600; }
+  .chip.live b { color: var(--green); }
+
+  /* side panels */
+  .panel { position: fixed; top: var(--top); bottom: var(--bottom); background: rgba(28, 33, 39, .94); z-index: 4;
+           display: flex; flex-direction: column; }
+  .panel header { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+                  border-bottom: 1px solid var(--line); flex: none; }
+  .panel .body { overflow-y: auto; flex: 1; }
+  #explorer { left: 0; width: var(--left); border-right: 1px solid var(--line); }
+  #inspector { right: 0; width: var(--right); border-left: 1px solid var(--line); }
+  #inspector.hidden, #explorer.hidden { display: none; }
+  .sec { padding: 10px 12px 4px; display: flex; justify-content: space-between; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 20px; cursor: pointer; white-space: nowrap; overflow: hidden; }
+  .row:hover { background: #252a31; }
+  .row.sel { background: rgba(45, 114, 210, .28); box-shadow: inset 2px 0 var(--blue); }
+  .row.hot { background: rgba(76, 144, 240, .14); }
+  .row .id { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 42px; flex: none; }
+  .row .nm { overflow: hidden; text-overflow: ellipsis; color: #dce0e5; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; margin-left: auto; }
+  .dot.out { background: var(--orange); }
+  .insp { padding: 14px 14px 20px; }
+  .insp h2 { font-size: 17px; font-weight: 600; margin: 6px 0 2px; }
+  .insp .sub { color: var(--muted); margin-bottom: 12px; }
+  .insp p { color: #dce0e5; margin: 0 0 14px; }
+  table.kv { width: 100%; border-collapse: collapse; }
+  table.kv td { padding: 6px 0; border-top: 1px solid var(--line2); vertical-align: top; }
+  table.kv td:first-child { width: 42%; color: var(--dim); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; padding-top: 7px; }
+  table.kv td:last-child { font-family: var(--mono); font-size: 12px; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 2px; background: rgba(45, 114, 210, .25); color: #8abbff; }
+  .tag.g { background: rgba(50, 164, 103, .22); color: var(--green); }
+  .tag.o { background: rgba(200, 118, 25, .22); color: var(--orange); }
+  .note { color: var(--dim); font-size: 12px; margin-top: 14px; }
+
+  /* status bar */
+  #status { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bottom); background: var(--panel); border-top: 1px solid var(--line);
+            display: flex; align-items: center; gap: 18px; padding: 0 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); z-index: 4; }
+  #status .hint { color: var(--text); font-family: -apple-system, sans-serif; font-size: 12px; }
+  #status .spacer { flex: 1; }
+  #status b { color: var(--text); font-weight: 500; }
+
+  #toast { position: fixed; top: calc(var(--top) + 14px); left: 50%; transform: translateX(-50%); z-index: 6; background: var(--panel2);
+           border: 1px solid var(--line); border-left: 3px solid var(--blue); padding: 8px 14px; border-radius: 2px; opacity: 0;
+           transition: opacity .2s; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+  #toast.on { opacity: 1; }
+
+  /* camera notice + onboarding */
+  .dialog { position: fixed; z-index: 7; background: var(--panel); border: 1px solid var(--line); border-radius: 3px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.55); }
+  .dialog header { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .dialog .content { padding: 16px; }
+  .dialog footer { padding: 10px 14px; border-top: 1px solid var(--line); display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+  #notice { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 420px; display: none; }
+  #tour { left: 50%; bottom: calc(var(--bottom) + 18px); transform: translateX(-50%); width: 560px; max-width: calc(100vw - 24px); display: none; }
+  #tour.welcome { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
+  #tour .content { display: flex; gap: 16px; align-items: center; }
+  #tour h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  #tour p { margin: 0; color: var(--muted); }
+  #tour .glyph { width: 76px; height: 76px; flex: none; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; }
+  #tour .bar { height: 2px; background: var(--line); position: relative; }
+  #tour .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); width: 0; }
+  #tour footer .steps { margin-right: auto; }
+  #tour .keys { margin-top: 10px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+  #tour .keys b { font-family: var(--mono); color: var(--text); font-weight: 500; }
+
+  @media (max-width: 1000px) { #explorer { display: none; } }
+  @media (max-width: 720px) { #inspector { display: none; } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -29,14 +116,55 @@
 <canvas id="scene"></canvas>
 <canvas id="overlay"></canvas>
 <video id="video" playsinline muted></video>
-<div id="status">Loading the rocket…</div>
-<div id="help">
-  <b>Hands:</b> claw a part to pull it out · let go near its slot to snap it back · two hands hold the whole rocket
-  (spread them to zoom) · pinch thumb and index for the menu: Zoom in / Zoom out zoom toward where you pinched,
-  Grab mode switches to moving the whole rocket with one hand · move your head to look around.<br>
-  <b>Mouse:</b> drag a part to pull it out · drag empty space to turn · scroll to zoom toward the cursor · right-drag for the menu.<br>
-  <b>Keys:</b> + / − zoom · g grab mode · r reset · c recentre the view on your head · e eye tracking on/off · h hide this help
+
+<div id="top">
+  <div id="logo"><i></i>SISTINE</div>
+  <div class="crumbs">Projects<span>/</span>MVP-1 sport rocket<span>/</span><b>Assembly</b></div>
+  <div class="spacer"></div>
+  <div class="chip">GRAB <b id="chipGrab">SECTIONS</b></div>
+  <div class="chip">VIEW <b id="chipView">ASSEMBLED</b></div>
+  <div class="chip" id="chipCam">CAMERA <b>OFF</b></div>
+  <button id="btnInfo">Inspector</button>
+  <button id="btnTour">Tutorial</button>
 </div>
+
+<div id="explorer" class="panel">
+  <header><span class="label">Object explorer</span><span class="mono" id="partCount" style="color:var(--dim);font-size:11px"></span></header>
+  <div class="body" id="tree"></div>
+</div>
+
+<div id="inspector" class="panel">
+  <header><span class="label">Inspector</span><button id="btnCloseInfo" style="padding:0 6px;border:0;background:none;color:var(--dim)">✕</button></header>
+  <div class="body"><div class="insp" id="insp"></div></div>
+</div>
+
+<div id="status">
+  <span class="hint" id="hint">Loading the rocket…</span>
+  <span class="spacer"></span>
+  <span>TRACK <b id="stTrack">–</b></span>
+  <span>RENDER <b id="stRender">–</b></span>
+  <span>EYES <b id="stEyes">–</b></span>
+  <span>ZOOM <b id="stZoom">1.0×</b></span>
+</div>
+
+<div id="toast"></div>
+
+<div id="notice" class="dialog">
+  <header><span class="label">Camera</span></header>
+  <div class="content" id="noticeText"></div>
+  <footer><button id="noticeMouse">Use the mouse</button><button id="noticeRetry" class="primary">Try again</button></footer>
+</div>
+
+<div id="tour" class="dialog">
+  <div class="bar"><i id="tourBar"></i></div>
+  <div class="content">
+    <div class="glyph" id="tourGlyph"></div>
+    <div style="flex:1"><div class="label" id="tourStep"></div><h3 id="tourTitle"></h3><p id="tourText"></p><div id="tourExtra"></div></div>
+  </div>
+  <footer><span class="steps mono" id="tourCount" style="color:var(--dim);font-size:11px"></span>
+    <button id="tourSkip">Skip tour</button><button id="tourBack">Back</button><button id="tourNext" class="primary">Next</button></footer>
+</div>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
