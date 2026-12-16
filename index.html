@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistine: take a rocket apart with your hands</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #181e28; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #eee; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #overlay { pointer-events: none; }
+  #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(20, 24, 30, .9);
+            padding: 22px 28px; border-radius: 12px; max-width: 460px; line-height: 1.5; text-align: center; }
+  #status button { margin-top: 12px; font: inherit; padding: 8px 18px; border-radius: 8px; border: 0; background: #ff9a1f; color: #111; cursor: pointer; }
+  #help { position: fixed; left: 16px; bottom: 14px; font-size: 13px; line-height: 1.55; color: #cfd3da; background: rgba(20, 24, 30, .65);
+          padding: 10px 14px; border-radius: 10px; max-width: 520px; }
+  #help b { color: #fff; }
+  #help.hidden { display: none; }
+  video { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<canvas id="overlay"></canvas>
+<video id="video" playsinline muted></video>
+<div id="status">Loading the rocket…</div>
+<div id="help">
+  <b>Hands:</b> claw a part to pull it out · let go near its slot to snap it back · two hands hold the whole rocket ·
+  pinch thumb and index for the menu · move your head to look around.<br>
+  <b>Mouse:</b> drag a part to pull it out · drag empty space to turn · scroll to zoom · right-drag for the menu.<br>
+  <b>Keys:</b> r reset · c recentre the view on your head · e eye tracking on/off · h hide this help
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

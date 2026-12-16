@@ -1,0 +1,39 @@
+# Sistine
+
+Take the MVP-1 sport rocket apart and put it back together with your hands, right in the browser.
+Your webcam tracks your hands (and your eyes, for a head-coupled 3D view) with MediaPipe; the scene
+is drawn with Three.js. Everything runs locally in the browser; no video leaves your machine.
+
+**Live:** https://therealnicolasnoel.github.io/sistine/
+
+## Controls
+
+**Hands**
+- Point at a part and claw your fingers to grab it. Pull it out, push / pull to move it in depth,
+  open your hand to let go: it stays put.
+- Bring a part back near its slot (a ghost shows where; it turns green when close) and let go: it snaps home.
+- Grab with both hands to hold the whole rocket: carry, turn, tilt, and spread your hands to zoom.
+- Pinch thumb and index for the marking menu: move toward an option, let go to choose.
+  Undo · Home · Align · Display · Explode/Assemble · Measure · Grab mode (sections / single parts) · Appearance
+- Move your head to look around the rocket.
+
+**Mouse** (works without a camera): drag a part to pull it out, drag empty space to turn,
+scroll to zoom, right-drag for the menu.
+
+**Keys:** `r` reset · `c` recentre the view on your head · `e` eye tracking on/off · `h` hide help
+
+## Run locally
+
+Any static file server works (camera access needs `localhost` or https):
+
+```bash
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000.
+
+## Model
+
+`models/MVP-1/` holds the assembled rocket (`MVP-1_assembly.glb`, one node per part) and
+`MVP-1_parts_manifest.json` with each part's name, section, colour and exploded offset.
+The motor is a non-functional display model.

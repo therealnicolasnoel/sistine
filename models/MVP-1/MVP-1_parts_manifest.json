@@ -1,0 +1,1493 @@
+{
+ "model": "MVP-1 sport rocket + motor display model",
+ "units": "metres (glTF); STL in millimetres",
+ "frame": "Y-up, rocket standing on its tail at Y=0, nose tip at Y=1.06. Fin 1 points along +X.",
+ "hierarchy": "scene root > MVP-1 > assembly group > part node (node name = part ID)",
+ "note": "Motor display model is non-functional: internal sizes are illustrative.",
+ "assemblies": {
+  "Nose": [
+   "NC-01",
+   "NC-02",
+   "NC-03",
+   "NC-05"
+  ],
+  "PayloadBay": [
+   "PB-01",
+   "PB-02",
+   "PB-03",
+   "PB-04",
+   "PB-05",
+   "PB-06",
+   "PB-07",
+   "PB-08",
+   "PB-09",
+   "PB-11"
+  ],
+  "MainAirframe_Recovery": [
+   "MA-01",
+   "MA-02",
+   "RC-01",
+   "RC-02",
+   "RC-03",
+   "LG-01",
+   "LG-02"
+  ],
+  "MotorMount_FinCan": [
+   "MR-01",
+   "MR-02",
+   "MR-03",
+   "MR-04",
+   "MR-05",
+   "MR-06",
+   "FN-01",
+   "FN-02",
+   "FN-03",
+   "FN-04"
+  ],
+  "Motor_DisplayModel": [
+   "MD-01",
+   "MD-02",
+   "MD-03",
+   "MD-04",
+   "MD-05",
+   "MD-06",
+   "MD-07",
+   "MD-08",
+   "MD-09",
+   "MD-10",
+   "MD-11",
+   "MD-12",
+   "MD-13",
+   "MD-14",
+   "MD-15"
+  ]
+ },
+ "parts": [
+  {
+   "id": "NC-01",
+   "name": "Nose cone",
+   "assembly": "Nose",
+   "material": "PETG",
+   "colour": "#E8EEF8",
+   "glb": "parts_glb/NC-01.glb",
+   "bounds_m": [
+    [
+     -0.028,
+     0.78,
+     -0.028
+    ],
+    [
+     0.028,
+     1.06,
+     0.028
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.92,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "triangles": 29568
+  },
+  {
+   "id": "NC-02",
+   "name": "Nose cone shoulder",
+   "assembly": "Nose",
+   "material": "PETG",
+   "colour": "#E8EEF8",
+   "glb": "parts_glb/NC-02.glb",
+   "bounds_m": [
+    [
+     -0.0269,
+     0.72,
+     -0.0269
+    ],
+    [
+     0.0269,
+     0.78,
+     0.0269
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "NC-03",
+   "name": "Shoulder bulkhead",
+   "assembly": "Nose",
+   "material": "PETG / ply",
+   "colour": "#9FB3B3",
+   "glb": "parts_glb/NC-03.glb",
+   "bounds_m": [
+    [
+     -0.0249,
+     0.72,
+     -0.0249
+    ],
+    [
+     0.0249,
+     0.724,
+     0.0249
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.722,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "triangles": 384
+  },
+  {
+   "id": "NC-05",
+   "name": "Nose retention screws x3",
+   "assembly": "Nose",
+   "material": "Steel",
+   "colour": "#8A8F98",
+   "glb": "parts_glb/NC-05.glb",
+   "bounds_m": [
+    [
+     -0.0171,
+     0.7472,
+     -0.0268
+    ],
+    [
+     0.0293,
+     0.7528,
+     0.0268
+    ]
+   ],
+   "centroid_m": [
+    0.0061,
+    0.75,
+    -0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "triangles": 432
+  },
+  {
+   "id": "PB-01",
+   "name": "Payload tube",
+   "assembly": "PayloadBay",
+   "material": "Kraft/phenolic",
+   "colour": "#C9B48A",
+   "glb": "parts_glb/PB-01.glb",
+   "bounds_m": [
+    [
+     -0.028,
+     0.62,
+     -0.028
+    ],
+    [
+     0.028,
+     0.78,
+     0.028
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    0.0
+   ],
+   "triangles": 1056
+  },
+  {
+   "id": "PB-02",
+   "name": "Payload coupler",
+   "assembly": "PayloadBay",
+   "material": "Coupler tube",
+   "colour": "#E6D7B4",
+   "glb": "parts_glb/PB-02.glb",
+   "bounds_m": [
+    [
+     -0.027,
+     0.545,
+     -0.027
+    ],
+    [
+     0.027,
+     0.695,
+     0.027
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.62,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "PB-03",
+   "name": "Coupler aft bulkhead",
+   "assembly": "PayloadBay",
+   "material": "Birch ply",
+   "colour": "#A8844A",
+   "glb": "parts_glb/PB-03.glb",
+   "bounds_m": [
+    [
+     -0.027,
+     0.542,
+     -0.027
+    ],
+    [
+     0.027,
+     0.551,
+     0.027
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.5465,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "PB-04",
+   "name": "Recovery eyebolt M6",
+   "assembly": "PayloadBay",
+   "material": "Steel",
+   "colour": "#8A8F98",
+   "glb": "parts_glb/PB-04.glb",
+   "bounds_m": [
+    [
+     -0.0088,
+     0.5152,
+     -0.003
+    ],
+    [
+     0.0088,
+     0.545,
+     0.003
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.5301,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    0.0
+   ],
+   "triangles": 864
+  },
+  {
+   "id": "PB-05",
+   "name": "Avionics sled",
+   "assembly": "PayloadBay",
+   "material": "PETG",
+   "colour": "#7AAA99",
+   "glb": "parts_glb/PB-05.glb",
+   "bounds_m": [
+    [
+     -0.023,
+     0.565,
+     -0.003
+    ],
+    [
+     0.023,
+     0.705,
+     0.0
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.635,
+    -0.0015
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    -0.07
+   ],
+   "triangles": 12
+  },
+  {
+   "id": "PB-06",
+   "name": "Recording altimeter",
+   "assembly": "PayloadBay",
+   "material": "COTS PCB",
+   "colour": "#2E7D5B",
+   "glb": "parts_glb/PB-06.glb",
+   "bounds_m": [
+    [
+     -0.0115,
+     0.645,
+     -0.0165
+    ],
+    [
+     0.0115,
+     0.695,
+     -0.0045
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.67,
+    -0.0105
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    -0.1
+   ],
+   "triangles": 12
+  },
+  {
+   "id": "PB-07",
+   "name": "GPS LoRa tracker",
+   "assembly": "PayloadBay",
+   "material": "COTS PCB",
+   "colour": "#1F4E8C",
+   "glb": "parts_glb/PB-07.glb",
+   "bounds_m": [
+    [
+     -0.0125,
+     0.59,
+     -0.0165
+    ],
+    [
+     0.0125,
+     0.635,
+     -0.0045
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.6125,
+    -0.0105
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    -0.1
+   ],
+   "triangles": 12
+  },
+  {
+   "id": "PB-08",
+   "name": "1S LiPo battery",
+   "assembly": "PayloadBay",
+   "material": "LiPo",
+   "colour": "#D8A23A",
+   "glb": "parts_glb/PB-08.glb",
+   "bounds_m": [
+    [
+     -0.015,
+     0.555,
+     -0.0125
+    ],
+    [
+     0.015,
+     0.58,
+     -0.0045
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.5675,
+    -0.0085
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.28,
+    -0.1
+   ],
+   "triangles": 12
+  },
+  {
+   "id": "PB-09",
+   "name": "Screw switch",
+   "assembly": "PayloadBay",
+   "material": "COTS",
+   "colour": "#444444",
+   "glb": "parts_glb/PB-09.glb",
+   "bounds_m": [
+    [
+     -0.006,
+     0.625,
+     0.0035
+    ],
+    [
+     0.006,
+     0.645,
+     0.0135
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.635,
+    0.0085
+   ],
+   "exploded_offset_m": [
+    -0.08,
+    0.28,
+    0.0
+   ],
+   "triangles": 12
+  },
+  {
+   "id": "PB-11",
+   "name": "Threaded rods M4 x2",
+   "assembly": "PayloadBay",
+   "material": "Steel",
+   "colour": "#8A8F98",
+   "glb": "parts_glb/PB-11.glb",
+   "bounds_m": [
+    [
+     -0.017,
+     0.545,
+     0.004
+    ],
+    [
+     0.017,
+     0.705,
+     0.008
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.625,
+    0.006
+   ],
+   "exploded_offset_m": [
+    -0.07,
+    0.28,
+    0.0
+   ],
+   "triangles": 128
+  },
+  {
+   "id": "MA-01",
+   "name": "Main airframe tube",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Kraft/phenolic + glass sleeve",
+   "colour": "#C9B48A",
+   "glb": "parts_glb/MA-01.glb",
+   "bounds_m": [
+    [
+     -0.028,
+     0.0,
+     -0.028
+    ],
+    [
+     0.028,
+     0.62,
+     0.028
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.31,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 852
+  },
+  {
+   "id": "MA-02",
+   "name": "Shear pins x2",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Nylon",
+   "colour": "#F2F2F2",
+   "glb": "parts_glb/MA-02.glb",
+   "bounds_m": [
+    [
+     -0.0011,
+     0.5689,
+     -0.0295
+    ],
+    [
+     0.0011,
+     0.5711,
+     0.0295
+    ]
+   ],
+   "centroid_m": [
+    -0.0,
+    0.57,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 128
+  },
+  {
+   "id": "RC-01",
+   "name": "Parachute 30in (packed)",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Nylon",
+   "colour": "#F28C38",
+   "glb": "parts_glb/RC-01.glb",
+   "bounds_m": [
+    [
+     -0.024,
+     0.35,
+     -0.024
+    ],
+    [
+     0.024,
+     0.46,
+     0.024
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.405,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.08,
+    0.0,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "RC-02",
+   "name": "Nomex chute protector (packed)",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Nomex",
+   "colour": "#E9D36B",
+   "glb": "parts_glb/RC-02.glb",
+   "bounds_m": [
+    [
+     -0.025,
+     0.33,
+     -0.025
+    ],
+    [
+     0.025,
+     0.35,
+     0.025
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.34,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.08,
+    0.0,
+    0.0
+   ],
+   "triangles": 384
+  },
+  {
+   "id": "RC-03",
+   "name": "Kevlar shock cord 3 m (coiled)",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Kevlar",
+   "colour": "#D4A017",
+   "glb": "parts_glb/RC-03.glb",
+   "bounds_m": [
+    [
+     -0.0182,
+     0.2592,
+     -0.018
+    ],
+    [
+     0.0178,
+     0.5258,
+     0.018
+    ]
+   ],
+   "centroid_m": [
+    -0.0002,
+    0.3925,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.12,
+    0.0,
+    0.0
+   ],
+   "triangles": 15960
+  },
+  {
+   "id": "LG-01",
+   "name": "Rail button forward",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Delrin",
+   "colour": "#222222",
+   "glb": "parts_glb/LG-01.glb",
+   "bounds_m": [
+    [
+     0.0088,
+     0.454,
+     -0.0354
+    ],
+    [
+     0.0239,
+     0.466,
+     -0.0212
+    ]
+   ],
+   "centroid_m": [
+    0.0164,
+    0.46,
+    -0.0283
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 384
+  },
+  {
+   "id": "LG-02",
+   "name": "Rail button aft",
+   "assembly": "MainAirframe_Recovery",
+   "material": "Delrin",
+   "colour": "#222222",
+   "glb": "parts_glb/LG-02.glb",
+   "bounds_m": [
+    [
+     0.0088,
+     0.019,
+     -0.0354
+    ],
+    [
+     0.0239,
+     0.031,
+     -0.0212
+    ]
+   ],
+   "centroid_m": [
+    0.0164,
+    0.025,
+    -0.0283
+   ],
+   "exploded_offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 384
+  },
+  {
+   "id": "MR-01",
+   "name": "Motor tube 29 mm",
+   "assembly": "MotorMount_FinCan",
+   "material": "Kraft/phenolic",
+   "colour": "#C9B48A",
+   "glb": "parts_glb/MR-01.glb",
+   "bounds_m": [
+    [
+     -0.0154,
+     0.0,
+     -0.0154
+    ],
+    [
+     0.0154,
+     0.24,
+     0.0154
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.12,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MR-02",
+   "name": "Forward centering ring",
+   "assembly": "MotorMount_FinCan",
+   "material": "Birch ply",
+   "colour": "#A8844A",
+   "glb": "parts_glb/MR-02.glb",
+   "bounds_m": [
+    [
+     -0.027,
+     0.234,
+     -0.027
+    ],
+    [
+     0.027,
+     0.24,
+     0.027
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.237,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MR-03",
+   "name": "Mid centering ring",
+   "assembly": "MotorMount_FinCan",
+   "material": "Birch ply",
+   "colour": "#A8844A",
+   "glb": "parts_glb/MR-03.glb",
+   "bounds_m": [
+    [
+     -0.027,
+     0.127,
+     -0.027
+    ],
+    [
+     0.027,
+     0.133,
+     0.027
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.13,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MR-04",
+   "name": "Aft centering ring",
+   "assembly": "MotorMount_FinCan",
+   "material": "Birch ply",
+   "colour": "#A8844A",
+   "glb": "parts_glb/MR-04.glb",
+   "bounds_m": [
+    [
+     -0.027,
+     0.008,
+     -0.027
+    ],
+    [
+     0.027,
+     0.014,
+     0.027
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.011,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MR-05",
+   "name": "U-bolt M5",
+   "assembly": "MotorMount_FinCan",
+   "material": "Steel",
+   "colour": "#8A8F98",
+   "glb": "parts_glb/MR-05.glb",
+   "bounds_m": [
+    [
+     -0.015,
+     0.238,
+     -0.0025
+    ],
+    [
+     0.015,
+     0.271,
+     0.0025
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.2545,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 928
+  },
+  {
+   "id": "MR-06",
+   "name": "Screw-on motor retainer",
+   "assembly": "MotorMount_FinCan",
+   "material": "Aluminium 6061",
+   "colour": "#5C6BC0",
+   "glb": "parts_glb/MR-06.glb",
+   "bounds_m": [
+    [
+     -0.019,
+     -0.015,
+     -0.019
+    ],
+    [
+     0.019,
+     0.012,
+     0.019
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    -0.0015,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 1152
+  },
+  {
+   "id": "FN-01",
+   "name": "Fin 1",
+   "assembly": "MotorMount_FinCan",
+   "material": "G10 fibreglass",
+   "colour": "#7FB77E",
+   "glb": "parts_glb/FN-01.glb",
+   "bounds_m": [
+    [
+     0.0165,
+     0.005,
+     -0.0016
+    ],
+    [
+     0.093,
+     0.135,
+     0.0016
+    ]
+   ],
+   "centroid_m": [
+    0.0548,
+    0.07,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.06,
+    -0.3,
+    0.0
+   ],
+   "triangles": 28
+  },
+  {
+   "id": "FN-02",
+   "name": "Fin 2",
+   "assembly": "MotorMount_FinCan",
+   "material": "G10 fibreglass",
+   "colour": "#7FB77E",
+   "glb": "parts_glb/FN-02.glb",
+   "bounds_m": [
+    [
+     -0.0479,
+     0.005,
+     -0.0813
+    ],
+    [
+     -0.0069,
+     0.135,
+     -0.0135
+    ]
+   ],
+   "centroid_m": [
+    -0.0274,
+    0.07,
+    -0.0474
+   ],
+   "exploded_offset_m": [
+    -0.03,
+    -0.3,
+    -0.052
+   ],
+   "triangles": 28
+  },
+  {
+   "id": "FN-03",
+   "name": "Fin 3",
+   "assembly": "MotorMount_FinCan",
+   "material": "G10 fibreglass",
+   "colour": "#7FB77E",
+   "glb": "parts_glb/FN-03.glb",
+   "bounds_m": [
+    [
+     -0.0479,
+     0.005,
+     0.0135
+    ],
+    [
+     -0.0069,
+     0.135,
+     0.0813
+    ]
+   ],
+   "centroid_m": [
+    -0.0274,
+    0.07,
+    0.0474
+   ],
+   "exploded_offset_m": [
+    -0.03,
+    -0.3,
+    0.052
+   ],
+   "triangles": 28
+  },
+  {
+   "id": "FN-04",
+   "name": "Fin fillets",
+   "assembly": "MotorMount_FinCan",
+   "material": "Epoxy",
+   "colour": "#B9C98F",
+   "glb": "parts_glb/FN-04.glb",
+   "bounds_m": [
+    [
+     -0.0206,
+     0.007,
+     -0.0302
+    ],
+    [
+     0.034,
+     0.135,
+     0.0302
+    ]
+   ],
+   "centroid_m": [
+    0.0067,
+    0.071,
+    -0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "triangles": 48
+  },
+  {
+   "id": "MD-01",
+   "name": "Motor case",
+   "assembly": "Motor_DisplayModel",
+   "material": "Aluminium (display)",
+   "colour": "#B8BCC4",
+   "glb": "parts_glb/MD-01.glb",
+   "bounds_m": [
+    [
+     -0.0145,
+     -0.001,
+     -0.0145
+    ],
+    [
+     0.0145,
+     0.179,
+     0.0145
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.089,
+    0.0
+   ],
+   "exploded_offset_m": [
+    -0.07,
+    -0.62,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-02",
+   "name": "Forward closure",
+   "assembly": "Motor_DisplayModel",
+   "material": "Aluminium (display)",
+   "colour": "#8E939C",
+   "glb": "parts_glb/MD-02.glb",
+   "bounds_m": [
+    [
+     -0.0145,
+     0.171,
+     -0.0145
+    ],
+    [
+     0.0145,
+     0.186,
+     0.0145
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.1785,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.53,
+    0.0
+   ],
+   "triangles": 1152
+  },
+  {
+   "id": "MD-03",
+   "name": "Delay element (display)",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#5A4632",
+   "glb": "parts_glb/MD-03.glb",
+   "bounds_m": [
+    [
+     -0.0068,
+     0.171,
+     -0.0068
+    ],
+    [
+     0.0068,
+     0.183,
+     0.0068
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.177,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.56,
+    0.0
+   ],
+   "triangles": 384
+  },
+  {
+   "id": "MD-04",
+   "name": "Ejection charge cap (display)",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#C43B3B",
+   "glb": "parts_glb/MD-04.glb",
+   "bounds_m": [
+    [
+     -0.008,
+     0.186,
+     -0.008
+    ],
+    [
+     0.008,
+     0.192,
+     0.008
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.189,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "triangles": 384
+  },
+  {
+   "id": "MD-05",
+   "name": "Liner",
+   "assembly": "Motor_DisplayModel",
+   "material": "Phenolic (display)",
+   "colour": "#D9C08A",
+   "glb": "parts_glb/MD-05.glb",
+   "bounds_m": [
+    [
+     -0.013,
+     0.013,
+     -0.013
+    ],
+    [
+     0.013,
+     0.171,
+     0.013
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.092,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.06,
+    -0.62,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-06",
+   "name": "Forward insulator washer",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#333333",
+   "glb": "parts_glb/MD-06.glb",
+   "bounds_m": [
+    [
+     -0.0123,
+     0.169,
+     -0.0123
+    ],
+    [
+     0.0123,
+     0.171,
+     0.0123
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.17,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.59,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-07",
+   "name": "Grain segment 1 (display)",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#E8E2D4",
+   "glb": "parts_glb/MD-07.glb",
+   "bounds_m": [
+    [
+     -0.0122,
+     0.121,
+     -0.0122
+    ],
+    [
+     0.0122,
+     0.169,
+     0.0122
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.145,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-08",
+   "name": "Spacer ring 1",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#333333",
+   "glb": "parts_glb/MD-08.glb",
+   "bounds_m": [
+    [
+     -0.0123,
+     0.119,
+     -0.0123
+    ],
+    [
+     0.0123,
+     0.121,
+     0.0123
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.12,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.64,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-09",
+   "name": "Grain segment 2 (display)",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#E8E2D4",
+   "glb": "parts_glb/MD-09.glb",
+   "bounds_m": [
+    [
+     -0.0122,
+     0.071,
+     -0.0122
+    ],
+    [
+     0.0122,
+     0.119,
+     0.0122
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.095,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.66,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-10",
+   "name": "Spacer ring 2",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#333333",
+   "glb": "parts_glb/MD-10.glb",
+   "bounds_m": [
+    [
+     -0.0123,
+     0.069,
+     -0.0123
+    ],
+    [
+     0.0123,
+     0.071,
+     0.0123
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.07,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.6799999999999999,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-11",
+   "name": "Grain segment 3 (display)",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#E8E2D4",
+   "glb": "parts_glb/MD-11.glb",
+   "bounds_m": [
+    [
+     -0.0122,
+     0.021,
+     -0.0122
+    ],
+    [
+     0.0122,
+     0.069,
+     0.0122
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.045,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.7,
+    0.0
+   ],
+   "triangles": 768
+  },
+  {
+   "id": "MD-12",
+   "name": "Nozzle (display profile)",
+   "assembly": "Motor_DisplayModel",
+   "material": "Graphite look",
+   "colour": "#2B2B2B",
+   "glb": "parts_glb/MD-12.glb",
+   "bounds_m": [
+    [
+     -0.0123,
+     -0.008,
+     -0.0123
+    ],
+    [
+     0.0123,
+     0.019,
+     0.0123
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.0055,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.76,
+    0.0
+   ],
+   "triangles": 1344
+  },
+  {
+   "id": "MD-13",
+   "name": "Aft closure",
+   "assembly": "Motor_DisplayModel",
+   "material": "Aluminium (display)",
+   "colour": "#8E939C",
+   "glb": "parts_glb/MD-13.glb",
+   "bounds_m": [
+    [
+     -0.0145,
+     -0.008,
+     -0.0145
+    ],
+    [
+     0.0145,
+     0.007,
+     0.0145
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    -0.0005,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "triangles": 1536
+  },
+  {
+   "id": "MD-14",
+   "name": "O-rings x3",
+   "assembly": "Motor_DisplayModel",
+   "material": "Rubber",
+   "colour": "#111111",
+   "glb": "parts_glb/MD-14.glb",
+   "bounds_m": [
+    [
+     -0.013,
+     0.0021,
+     -0.013
+    ],
+    [
+     0.013,
+     0.1769,
+     0.013
+    ]
+   ],
+   "centroid_m": [
+    0.0,
+    0.0895,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.57,
+    0.0
+   ],
+   "triangles": 4608
+  },
+  {
+   "id": "MD-15",
+   "name": "Igniter (display)",
+   "assembly": "Motor_DisplayModel",
+   "material": "display only",
+   "colour": "#C99A2E",
+   "glb": "parts_glb/MD-15.glb",
+   "bounds_m": [
+    [
+     -0.0006,
+     -0.0303,
+     -0.0006
+    ],
+    [
+     0.0145,
+     0.125,
+     0.0006
+    ]
+   ],
+   "centroid_m": [
+    0.0069,
+    0.0473,
+    0.0
+   ],
+   "exploded_offset_m": [
+    0.0,
+    -0.84,
+    0.0
+   ],
+   "triangles": 120
+  }
+ ]
+}
